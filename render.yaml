@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: whisper-hi-en-api
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /health
+    envVars:
+      - key: WHISPER_MODEL
+        value: base-q5_1
+      - key: WHISPER_THREADS
+        value: "2"
+      - key: DEFAULT_LANGUAGE
+        value: auto
+      - key: MAX_UPLOAD_MB
+        value: "25"
+      - key: MAX_DURATION_SEC
+        value: "300"
+      - key: REQUEST_TIMEOUT_SEC
+        value: "180"
