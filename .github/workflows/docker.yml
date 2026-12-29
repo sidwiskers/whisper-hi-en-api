@@ -54,11 +54,17 @@ jobs:
             sleep 1
           done
           echo ""
-          curl -fsS -o /tmp/jfk.wav https://github.com/ggml-org/whisper.cpp/raw/v1.9.6/samples/jfk.wav
+          curl -fsSL -o /tmp/jfk.wav https://github.com/ggml-org/whisper.cpp/raw/v1.9.6/samples/jfk.wav
+          ls -lh /tmp/jfk.wav
           echo "=== ENGLISH TEST (512m cap) ==="
+          curl -sS -w "\nHTTP %{http_code}\n" -X POST http://127.0.0.1:10000/transcribe \
+            -F "file=@/tmp/jfk.wav" \
+            -F "language=en" \
+            -F "threads=1"
           curl -fsS -X POST http://127.0.0.1:10000/transcribe \
             -F "file=@/tmp/jfk.wav" \
-            -F "language=en"
+            -F "language=en" \
+            -F "threads=1" | grep -qi "ask not"
           echo ""
           echo "=== HEALTH AFTER ==="
           curl -fsS http://127.0.0.1:10000/health
